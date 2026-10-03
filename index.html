@@ -2,695 +2,544 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>爱编程的学生-Cpp的个人主页 | 动态版</title>
-<!-- 🥳 自定义图标：烟花庆祝表情 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱玩机的学生 · 个人主页</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='65' font-size='60' text-anchor='middle' dominant-baseline='middle'%3E🥳%3C/text%3E%3C/svg%3E">
 <style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-    }
-            body{
-        background:#fff;
-        color:#000;
-        font-family:"Microsoft YaHei",sans-serif;
-        min-height:100vh;
-        padding:20px;
-    }
-    /* 动态背景动画 */
-        /* @keyframes flowTech {
-        0% { background-position: 0% 0%; }
-        25% { background-position: 100% 0%; }
-        50% { background-position: 100% 100%; }
-        75% { background-position: 0% 100%; }
-        100% { background-position: 0% 0%; }
-    } */
-    
-    /* 鼠标跟随光晕 (动态效果，不干扰布局) */
-    .glow-cursor {
-        position: fixed;
-        width: 280px;
-        height: 280px;
-        background: radial-gradient(circle, rgba(66,133,244,0.08) 0%, rgba(66,133,244,0) 70%);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 999;
-        transform: translate(-50%, -50%);
-        transition: transform 0.08s ease-out;
-        will-change: transform;
-    }
-    
-    .main{
-        display:flex;
-        max-width:1000px;
-        margin:0 auto;
-        position: relative;
-        z-index: 2;
-        /* 淡入入场动画 */
-        animation: fadeInUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
-    }
-    @keyframes fadeInUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    
-    .left{
-        flex:0 0 33.33%;
-        padding-right:30px;
-    }
-    .vertical-line{
-        width:1px;
-        background:#ddd;
-        margin:0 20px;
-        align-self:stretch;
-        position: relative;
-        overflow: hidden;
-    }
-    /* 竖线动态流光效果 */
-    .vertical-line::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(to bottom, transparent, #4285f4, #fb7299, transparent);
-        animation: lineGlow 3s linear infinite;
-        opacity: 0.6;
-    }
-    @keyframes lineGlow {
-        0% { transform: translateY(-100%); }
-        100% { transform: translateY(100%); }
-    }
-    
-    .right{
-        flex:1;
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-        gap:25px;
-        padding:10px 0;
-    }
+:root {
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-sub: #64748b;
+    --text-mute: #94a3b8;
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --accent: #fb7299;
+    --border: #e8ecf3;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 20px rgba(15,23,42,0.06);
+    --shadow-lg: 0 20px 40px -12px rgba(15,23,42,0.12);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --nav-h: 64px;
+}
 
-    .avatar{
-        width:90px;
-        height:90px;
-        border-radius:50%;
-        overflow:hidden;
-        border:2px solid #000;
-        margin-bottom:20px;
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        cursor: pointer;
-    }
-    .avatar:hover {
-        transform: scale(1.05) rotate(2deg);
-        border-color: #4285f4;
-        box-shadow: 0 8px 20px rgba(66,133,244,0.3);
-    }
-    .avatar img{
-        width:100%;
-        height:100%;
-        object-fit:cover;
-        transition: transform 0.4s ease;
-    }
-    .avatar:hover img {
-        transform: scale(1.08);
-    }
-    
-    .content{
-        font-size:17px;
-        line-height:2.2;
-        margin-bottom:20px;
-        background: linear-gradient(120deg, #fff, #f5f7ff);
-        padding: 12px 16px;
-        border-radius: 24px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        transition: all 0.25s;
-    }
-    .content:hover {
-        transform: translateX(6px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-    }
-    
-    .link{
-        color:#fb7299;
-        text-decoration:none;
-        font-size:17px;
-        display:block;
-        margin:6px 0;
-        transition: all 0.2s ease;
-        position: relative;
-        width: fit-content;
-    }
-    .link:hover {
-        color:#4285f4;
-        transform: translateX(5px);
-        text-shadow: 0 1px 2px rgba(0,0,0,0.05);
-    }
-    .link::after {
-        content: '';
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0%;
-        height: 2px;
-        background: #4285f4;
-        transition: width 0.3s ease;
-    }
-    .link:hover::after {
-        width: 100%;
-    }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* 技能卡片 增强动态 */
-    .skill-box{
-        border:1px solid #ddd;
-        border-radius:10px;
-        padding:15px;
-        margin-top:20px;
-        background: rgba(255,255,255,0.9);
-        backdrop-filter: blur(2px);
-        transition: all 0.3s ease;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.03);
-    }
-    .skill-box:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 20px -12px rgba(66,133,244,0.2);
-        border-color: #cce0ff;
-    }
-    .skill-box h3{
-        font-size:16px;
-        margin-bottom:12px;
-        text-align:center;
-        position: relative;
-        display: inline-block;
-        width: 100%;
-    }
-    .skill-box h3::before {
-        content: '✨';
-        margin-right: 6px;
-        opacity: 0;
-        transition: opacity 0.2s;
-    }
-    .skill-box:hover h3::before {
-        opacity: 1;
-    }
-    
-    .skill-item{
-        margin-bottom:10px;
-    }
-    .skill-label{
-        font-size:14px;
-        display:flex;
-        justify-content:space-between;
-    }
-    .skill-bar{
-        width:100%;
-        height:8px;
-        background:#eee;
-        border-radius:4px;
-        overflow:hidden;
-    }
-    .skill-progress{
-        height:100%;
-        background:#4285f4;
-        border-radius:4px;
-        width: 0%;  /* 初始0%，动画过渡 */
-        transition: width 0.9s cubic-bezier(0.22, 0.97, 0.36, 1.02);
-        box-shadow: 0 0 3px rgba(66,133,244,0.5);
-    }
+html { scroll-behavior: smooth; }
 
-    /* 友情链接卡片动态 */
-    .friend-box{
-        border:1px solid #ddd;
-        border-radius:10px;
-        padding:15px;
-        margin-top:20px;
-        transition: all 0.3s;
-        background: #fefefe;
-    }
-    .friend-box:hover {
-        background: #ffffff;
-        border-color: #b3d4ff;
-        box-shadow: 0 8px 18px rgba(0,0,0,0.05);
-        transform: translateY(-2px);
-    }
-    .friend-box h3{
-        font-size:16px;
-        margin-bottom:12px;
-        text-align:center;
-        color: #2c3e66;
-    }
-    .friend-box p {
-        font-size: 14px;
-        line-height: 1.6;
-        margin: 8px 0;
-        transition: color 0.2s;
-    }
-    .friend-box p:hover {
-        color: #4285f4;
-        transform: translateX(4px);
-        transition: 0.2s;
-    }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.6;
+    padding-top: var(--nav-h);
+    -webkit-font-smoothing: antialiased;
+}
 
-    /* 视频卡片动效 */
-    .video-card{
-        width:100%;
-        max-width:400px;
-        border-radius:12px;
-        overflow:hidden;
-        box-shadow:0 0 10px rgba(0,0,0,0.1);
-        position:relative;
-        transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-        background: #fff;
-        cursor: pointer;
-    }
-    .video-card:hover {
-        transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 20px 30px -12px rgba(0,0,0,0.25);
-    }
-    .video-card img{
-        width:100%;
-        display:block;
-        transition: transform 0.45s ease;
-    }
-    .video-card:hover img {
-        transform: scale(1.05);
-    }
-    .video-overlay{
-        position:absolute;
-        bottom:0;
-        left:0;
-        right:0;
-        padding:25px 15px;
-        color:#fff;
-        font-size:15px;
-        text-align:center;
-        background:linear-gradient(transparent,rgba(0,0,0,0.7));
-        pointer-events:none;
-        transition: backdrop-filter 0.3s, padding 0.3s;
-    }
-    .video-card:hover .video-overlay {
-        background: linear-gradient(transparent, rgba(0,0,0,0.85));
-        padding-bottom: 30px;
-        letter-spacing: 0.5px;
-    }
-    .video-card a.button{
-        display:block;
-        padding:10px;
-        text-align:center;
-        background:#f6f6f6;
-        color:#333;
-        text-decoration:none;
-        transition: all 0.25s;
-        font-weight: 500;
-        border-top: 1px solid #eee;
-    }
-    .video-card a.button:hover {
-        background: #4285f4;
-        color: white;
-        letter-spacing: 1px;
-    }
+/* ===== 导航栏 ===== */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
 
-    /* 页脚动态效果 */
-    .footer{
-        text-align:center;
-        margin-top:40px;
-        color:#999;
-        font-size:14px;
-        line-height:1.6;
-        position: relative;
-        z-index: 2;
-        animation: fadeInUp 0.8s 0.1s backwards;
-    }
-    .footer p {
-        transition: all 0.2s;
-    }
-    .footer p:hover {
-        color: #4285f4;
-    }
+.nav-inner {
+    max-width: 1080px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
 
-    /* 自适应不破坏布局 */
-    @media (max-width:767px){
-        .main{
-            flex-direction:column;
-        }
-        .left{
-            width:100%;
-            padding-right:0;
-        }
-        .vertical-line{
-            display:none;
-        }
-        .right{
-            margin-top:30px;
-        }
-        .glow-cursor {
-            display: none; /* 移动端隐藏鼠标光晕 */
-        }
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.nav-brand .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links a {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-sub);
+    text-decoration: none;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+.nav-links a:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+.nav-links a.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+/* ===== 主体 ===== */
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+}
+
+/* Hero */
+.hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 40px 0 48px;
+    animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #fff;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.avatar:hover {
+    transform: scale(1.04) rotate(-2deg);
+    box-shadow: var(--shadow-lg);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.hero-text h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+.hero-text h1 .wave {
+    display: inline-block;
+    animation: wave 2.4s ease-in-out infinite;
+    transform-origin: 70% 70%;
+}
+@keyframes wave {
+    0%, 60%, 100% { transform: rotate(0); }
+    10%, 30% { transform: rotate(14deg); }
+    20%, 40% { transform: rotate(-8deg); }
+}
+.hero-text p {
+    color: var(--text-sub);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 560px;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+.tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+.tag.pink {
+    background: #fdf2f8;
+    color: var(--accent);
+}
+
+/* 区块标题 */
+.section {
+    margin-top: 48px;
+    animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+.section-title::before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+}
+
+/* 视频网格 */
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+}
+.video-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.28s ease;
+    display: block;
+}
+.video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: #dbe2ff;
+}
+.video-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #eef1f6;
+}
+.video-cover img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+.video-card:hover .video-cover img { transform: scale(1.06); }
+
+.video-cover .play {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 18px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+.video-card:hover .play {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.video-info {
+    padding: 14px 16px;
+}
+.video-info h3 {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.video-info .meta {
+    font-size: 12px;
+    color: var(--text-mute);
+    margin-top: 6px;
+}
+
+/* 链接卡 */
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+}
+.link-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.25s ease;
+}
+.link-card:hover {
+    border-color: #c7d2fe;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+.link-card .ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.link-card .ico img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    display: block;
+}
+.link-card .txt strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+}
+.link-card .txt span {
+    font-size: 12px;
+    color: var(--text-mute);
+}
+
+/* 页脚 */
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--text-mute);
+    font-size: 13px;
+    line-height: 2;
+}
+.footer .time {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 2000;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+}
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 响应式 */
+@media (max-width: 720px) {
+    .nav-inner { padding: 0 16px; }
+    .nav-brand { font-size: 15px; }
+    .nav-links a { padding: 8px 10px; font-size: 13px; }
+
+    .container { padding: 24px 18px 48px; }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+        padding: 24px 0 32px;
     }
-    
-    /* 一个小点缀: 动态波纹点 (纯装饰) */
-    .dot-bling {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        width: 40px;
-        height: 40px;
-        background: rgba(66,133,244,0.2);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 0;
-        animation: pulseRing 2s infinite;
-    }
-    @keyframes pulseRing {
-        0% { transform: scale(0.8); opacity: 0.6; }
-        100% { transform: scale(1.4); opacity: 0; }
-    }
-    
-    /* 邮箱复制提示 */
-    .copy-toast {
-        position: fixed;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%) scale(0.9);
-        background: #1f2a3e;
-        color: white;
-        padding: 8px 18px;
-        border-radius: 40px;
-        font-size: 14px;
-        z-index: 1000;
-        opacity: 0;
-        transition: opacity 0.2s, transform 0.2s;
-        pointer-events: none;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
-    .copy-toast.show {
-        opacity: 1;
-        transform: translateX(-50%) scale(1);
-    }
+    .avatar { margin: 0 auto; }
+    .hero-text p { margin: 0 auto; }
+    .hero-tags { justify-content: center; }
+    .hero-text h1 { font-size: 22px; }
+}
 </style>
 </head>
 <body>
 
-<div class="main">
-    <div class="left">
-        <div class="avatar">
+<!-- 导航栏 -->
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">
+            <span class="dot"></span> 爱玩机的学生
+        </a>
+        <div class="nav-links">
+            <a href="https://bili481736023.github.io/" class="active">主页</a>
+            <a href="https://bili481736023.github.io/blog" target="_blank">博客</a>
+            <a href="https://bili481736023.github.io/aurora-start" target="_blank">极光起始页</a>
+            <a href="https://github.com/Bili481736023?tab=repositories" target="_blank">我的其他项目</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="avatar" id="avatar">
             <img src="https://avatars.githubusercontent.com/u/277409198?v=4" alt="头像">
         </div>
-        
-        <h3>嗨👋，我是爱玩机的学生</h3>
-
-        <div class="content">
-            一个爱编程、写小说、看B站的UP。<br>
-            更新状态：（骗你的其实更不了）<br>
-            谁说东北不能有少年科技UP的
-        </div>
-
-        <!-- 学习进度 动态条形图 -->
-        <div class="skill-box">
-            <h3>📈 学习进度 · 动态成长</h3>
-            <div class="skill-item">
-                <div class="skill-label"><span>Scratch</span><span>100%</span></div>
-                <div class="skill-bar"><div class="skill-progress" data-target="100" style="width:0%"></div></div>
-            </div>
-            <div class="skill-item">
-                <div class="skill-label"><span>C++</span><span>20%</span></div>
-                <div class="skill-bar"><div class="skill-progress" data-target="20" style="width:0%"></div></div>
-            </div>
-            <div class="skill-item">
-                <div class="skill-label"><span>Python</span><span>0.5%</span></div>
-                <div class="skill-bar"><div class="skill-progress" data-target="0.5" style="width:0%"></div></div>
-            </div>
-            <div class="skill-item">
-                <div class="skill-label"><span>Java</span><span>0%</span></div>
-                <div class="skill-bar"><div class="skill-progress" data-target="0" style="width:0%"></div></div>
-            </div>
-            <div class="skill-item">
-                <div class="skill-label"><span>HTML</span><span>1%</span></div>
-                <div class="skill-bar"><div class="skill-progress" data-target="1" style="width:0%"></div></div>
-            </div>
-            <div class="skill-item">
-                <div class="skill-label"><span>JavaScript</span><span>0%</span></div>
-                <div class="skill-bar"><div class="skill-progress" data-target="0" style="width:0%"></div></div>
-            </div>
-            <div class="skill-item">
-                <div class="skill-label"><span>CSS</span><span>0%</span></div>
-                <div class="skill-bar"><div class="skill-progress" data-target="0" style="width:0%"></div></div>
+        <div class="hero-text">
+            <h1>嗨，我是爱玩机的学生 <span class="wave">👋</span></h1>
+            <p>一个爱编程、写小说、看 B 站的 UP 主。谁说东北不能有少年科技 UP 的。更新随缘，热爱常在。</p>
+            <div class="hero-tags">
+                <span class="tag">Scratch 玩家</span>
+                <span class="tag">C++ 学习中</span>
+                <span class="tag pink">B站 UP</span>
             </div>
         </div>
+    </section>
 
-        <!-- ★ 新增：B站、小红书、Vmware Tools 链接（放在学习进度下方） -->
-        <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px;">
-            <a href="https://space.bilibili.com/481736023" class="link" target="_blank" style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 20px;">📺</span> B站主页：space.bilibili.com/481736023
+    <!-- 视频精选 -->
+    <section class="section">
+        <div class="section-title">🎬 B站视频精选</div>
+        <div class="videos-grid">
+            <a class="video-card" href="https://www.bilibili.com/video/BV139Mn6KEpk" target="_blank">
+                <div class="video-cover">
+                    <img src="3.webp" alt="极光起始页宣传片">
+                    <div class="play">▶</div>
+                </div>
+                <div class="video-info">
+                    <h3>🌌 极光起始页——新一代标签页扩展</h3>
+                    <div class="meta">宣传片</div>
+                </div>
             </a>
-            <a href="https://www.xiaohongshu.com/user/profile/6258defb0000000010006221" class="link" target="_blank" style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 20px;">📕</span> 小红书主页
+            <a class="video-card" href="https://www.bilibili.com/video/BV14DFkzEE6W" target="_blank">
+                <div class="video-cover">
+                    <img src="1.webp" alt="封面">
+                    <div class="play">▶</div>
+                </div>
+                <div class="video-info">
+                    <h3>🎬 一个视频教会你：如何把 EDGE 浏览器新建标签页变简洁</h3>
+                    <div class="meta">教程</div>
+                </div>
             </a>
-            
+            <a class="video-card" href="https://www.bilibili.com/video/BV1uDf4BgEMs" target="_blank">
+                <div class="video-cover">
+                    <img src="2.webp" alt="封面">
+                    <div class="play">▶</div>
+                </div>
+                <div class="video-info">
+                    <h3>🤣 腾讯微云的离谱瞬间</h3>
+                    <div class="meta">日常</div>
+                </div>
+            </a>
+            <a class="video-card" href="https://www.bilibili.com/video/BV12Yaa6QEfK/" target="_blank">
+                <div class="video-cover">
+                    <img src="https://i1.hdslb.com/bfs/archive/d940e8c7d2d0fb6b98ea7e101ddac3ac3fd84094.jpg@672w_378h_1c.webp" alt="极光起始页宣传片">
+                    <div class="play">▶</div>
+                </div>
+                <div class="video-info">
+                    <h3>别再被百度骗了！三款知名图形化软件下载安装教程来了!</h3>
+                    <div class="meta">教程</div>
+                </div>
+            </a>
         </div>
+    </section>
 
-        <!-- 注意：原来的底部单独的 Vmware Tools 链接已被删除，不再重复 -->
-    </div>
+    <!-- 社交链接 -->
+    <section class="section">
+        <div class="section-title">🔗 找到我</div>
+        <div class="links-grid">
+            <a class="link-card" href="https://space.bilibili.com/481736023" target="_blank">
+                <div class="ico"><img src="https://www.bilibili.com/favicon.ico" alt="B站"></div>
+                <div class="txt">
+                    <strong>哔哩哔哩</strong>
+                    <span>@481736023</span>
+                </div>
+            </a>
+            <a class="link-card" href="https://www.xiaohongshu.com/user/profile/6258defb0000000010006221" target="_blank">
+                <div class="ico"><img src="https://www.xiaohongshu.com/favicon.ico" alt="小红书"></div>
+                <div class="txt">
+                    <strong>小红书</strong>
+                    <span>个人主页</span>
+                </div>
+            </a>
+            <a class="link-card" href="https://github.com/Bili481736023" target="_blank">
+                <div class="ico"><img src="https://github.com/favicon.ico" alt="GitHub"></div>
+                <div class="txt">
+                    <strong>GitHub</strong>
+                    <span>@Bili481736023</span>
+                </div>
+            </a>
+        </div>
+    </section>
 
-    <div class="vertical-line"></div>
+    <footer class="footer">
+        <div>© 2024-2026 爱玩机的学生 · 基于 GitHub Pages 搭建</div>
+        <div class="time" id="liveTime">⏱️ 加载中...</div>
+    </footer>
 
-    <div class="right">
-    <div style="text-align: center; font-size: 18px; font-weight: bold; color: #000; margin-bottom: 10px; text-shadow: 0 1px 2px rgba(0,0,0,0.3);">🎬 我的B站视频精选</div>
-    
-    <!-- 视频1（置顶）：极光起始页宣传片 -->
-    <div class="video-card">
-        <img src="3.webp" alt="极光起始页宣传片封面">
-        <div class="video-overlay">🌌 极光起始页——新一代标签页扩展</div>
-        <a href="https://www.bilibili.com/video/BV139Mn6KEpk" class="button" target="_blank">▶ 点击观看宣传片 →</a>
-    </div>
-
-    <!-- 视频2（原视频1） -->
-    <div class="video-card">
-        <img src="1.webp" alt="封面">
-        <div class="video-overlay">🎬 一个视频教会你：如何把EDGE浏览器新建标签页变简洁</div>
-        <a href="https://www.bilibili.com/video/BV14DFkzEE6W" class="button" target="_blank">▶ 点击观看我的视频 →</a>
-    </div>
-
-    <!-- 视频3（原视频2） -->
-    <div class="video-card">
-        <img src="2.webp" alt="封面">
-        <div class="video-overlay">🤣 腾讯微云的离谱瞬间</div>
-        <a href="https://www.bilibili.com/video/BV1uDf4BgEMs" class="button" target="_blank">▶ 点击观看我的视频 →</a>
-    </div>
 </div>
-</div>
 
-<div class="footer">
-    <p>✨ 基于 GitHub Pages 搭建 ✨</p>
-    <p>© 2024-2026 爱玩机的学生</p>
-    <p style="font-size:12px; margin-top:8px;" id="liveTime">⏱️ 动态陪伴中...</p>
-</div>
-
-<!-- 鼠标跟随光晕装饰 -->
-<div class="glow-cursor" id="glowCursor"></div>
-<div class="dot-bling"></div>
-<div id="copyToast" class="copy-toast">📋 邮箱已复制！</div>
+<div class="toast" id="toast">📋 已复制</div>
 
 <script>
-    (function() {
-        // ---------- 1. 技能进度条 滚动触发动画 (IntersectionObserver) ----------
-        const skillProgressBars = document.querySelectorAll('.skill-progress');
-        skillProgressBars.forEach(bar => {
-            const targetVal = bar.getAttribute('data-target');
-            if(targetVal !== null) {
-                bar.setAttribute('data-final', targetVal);
-            }
+(function() {
+
+    // 动态时间
+    function tick() {
+        const el = document.getElementById('liveTime');
+        if (!el) return;
+        const n = new Date();
+        const p = x => String(x).padStart(2, '0');
+        el.textContent = `🕒 ${n.getFullYear()}.${p(n.getMonth()+1)}.${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // 双击头像彩蛋
+    const avatar = document.getElementById('avatar');
+    if (avatar) {
+        avatar.addEventListener('click', () => {
+            avatar.style.transform = 'scale(0.97)';
+            setTimeout(() => { avatar.style.transform = ''; }, 120);
         });
-        
-        const leftSection = document.querySelector('.left');
-        let animated = false;
-        
-        const animateSkills = () => {
-            if(animated) return;
-            skillProgressBars.forEach(bar => {
-                const finalVal = bar.getAttribute('data-final');
-                if(finalVal !== null) {
-                    bar.style.width = finalVal + '%';
-                }
-            });
-            animated = true;
-        };
-        
-        if (leftSection) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting && !animated) {
-                        animateSkills();
-                        observer.unobserve(leftSection);
-                    }
-                });
-            }, { threshold: 0.2 });
-            observer.observe(leftSection);
-        } else {
-            setTimeout(() => {
-                if(!animated) animateSkills();
-            }, 800);
-        }
-        
-        window.addEventListener('scroll', function() {
-            if(!animated && leftSection && leftSection.getBoundingClientRect().top < window.innerHeight - 100) {
-                animateSkills();
-            }
+        avatar.addEventListener('dblclick', (e) => {
+            e.stopPropagation();
+            const toast = document.getElementById('toast');
+            toast.textContent = '🥳 感谢双击！一起快乐～ 🚀';
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1800);
         });
-        
-        // ---------- 2. 鼠标跟随光晕 ----------
-        const glow = document.getElementById('glowCursor');
-        if(glow) {
-            document.addEventListener('mousemove', (e) => {
-                glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-            });
-            document.addEventListener('mouseleave', () => {
-                glow.style.opacity = '0';
-            });
-            document.addEventListener('mouseenter', () => {
-                glow.style.opacity = '1';
-            });
-        }
-        
-        // ---------- 3. 邮箱点击复制 ----------
-        const emailSpan = document.getElementById('emailCopy');
-        const toast = document.getElementById('copyToast');
-        if(emailSpan) {
-            emailSpan.addEventListener('click', async (e) => {
-                e.stopPropagation();
-                const email = emailSpan.innerText.trim();
-                try {
-                    await navigator.clipboard.writeText(email);
-                    if(toast) {
-                        toast.classList.add('show');
-                        setTimeout(() => {
-                            toast.classList.remove('show');
-                        }, 1800);
-                    } else {
-                        alert('已复制邮箱: ' + email);
-                    }
-                } catch(err) {
-                    const textarea = document.createElement('textarea');
-                    textarea.value = email;
-                    document.body.appendChild(textarea);
-                    textarea.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(textarea);
-                    if(toast) {
-                        toast.classList.add('show');
-                        setTimeout(() => toast.classList.remove('show'), 1800);
-                    }
-                }
-            });
-            emailSpan.addEventListener('mouseenter', () => {
-                emailSpan.style.color = '#4285f4';
-                emailSpan.style.transform = 'scale(1.02)';
-            });
-            emailSpan.addEventListener('mouseleave', () => {
-                emailSpan.style.color = '';
-                emailSpan.style.transform = '';
-            });
-        }
-        
-        // ---------- 4. 动态时间显示 ----------
-        function updateLiveTime() {
-            const timeEl = document.getElementById('liveTime');
-            if(timeEl) {
-                const now = new Date();
-                const year = now.getFullYear();
-                const month = String(now.getMonth() + 1).padStart(2,'0');
-                const day = String(now.getDate()).padStart(2,'0');
-                const hours = String(now.getHours()).padStart(2,'0');
-                const minutes = String(now.getMinutes()).padStart(2,'0');
-                const seconds = String(now.getSeconds()).padStart(2,'0');
-                timeEl.innerHTML = `🕒 当前时间：${year}.${month}.${day} ${hours}:${minutes}:${seconds}  · 活力在线`;
-            }
-        }
-        updateLiveTime();
-        setInterval(updateLiveTime, 1000);
-        
-        // ---------- 5. 视频卡片微交互 ----------
-        const videoCards = document.querySelectorAll('.video-card');
-        videoCards.forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                card.style.transition = 'all 0.3s';
-            });
-        });
-        
-        // ---------- 6. ★ 双击头像彩蛋（替换原来的双击页脚彩蛋）----------
-        const avatarDiv = document.querySelector('.avatar');
-        if(avatarDiv) {
-            // 单击缩放效果（保留）
-            avatarDiv.addEventListener('click', () => {
-                avatarDiv.style.transform = 'scale(0.98) rotate(-1deg)';
-                setTimeout(() => {
-                    avatarDiv.style.transform = '';
-                }, 150);
-            });
-            // 双击彩蛋
-            avatarDiv.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                // 创建浮层消息
-                const msg = document.createElement('div');
-                msg.textContent = '🥳 感谢双击！一起快乐～ 🚀';
-                msg.style.cssText = 'position:fixed; bottom:40%; left:50%; transform:translateX(-50%); background:#1f2a3e; color:white; padding:12px 24px; border-radius:50px; z-index:10000; font-size:18px; font-weight:bold; box-shadow:0 4px 20px rgba(0,0,0,0.3); backdrop-filter:blur(4px); white-space:nowrap;';
-                document.body.appendChild(msg);
-                setTimeout(() => {
-                    msg.style.opacity = '0';
-                    msg.style.transition = 'opacity 0.3s';
-                    setTimeout(() => msg.remove(), 400);
-                }, 1600);
-            });
-        }
-        
-        // 7. 给友情链接框增加轻微点击波纹效果（不影响功能）
-        const friendBox = document.querySelector('.friend-box');
-        if(friendBox) {
-            let rippleEffect = (e) => {
-                let rect = friendBox.getBoundingClientRect();
-                let circle = document.createElement('span');
-                circle.style.position = 'absolute';
-                circle.style.width = '20px';
-                circle.style.height = '20px';
-                circle.style.background = 'rgba(66,133,244,0.2)';
-                circle.style.borderRadius = '50%';
-                circle.style.transform = 'scale(0)';
-                circle.style.pointerEvents = 'none';
-                circle.style.transition = 'transform 0.4s ease-out, opacity 0.5s';
-                circle.style.opacity = '0.7';
-                let x = e.clientX - rect.left;
-                let y = e.clientY - rect.top;
-                circle.style.left = x + 'px';
-                circle.style.top = y + 'px';
-                circle.style.position = 'absolute';
-                friendBox.style.position = 'relative';
-                friendBox.appendChild(circle);
-                setTimeout(() => {
-                    circle.style.transform = 'scale(12)';
-                    circle.style.opacity = '0';
-                }, 10);
-                setTimeout(() => {
-                    circle.remove();
-                }, 400);
-            };
-            friendBox.addEventListener('click', (e) => {
-                if(e.target === emailSpan || e.target.closest('#emailCopy')) return;
-                rippleEffect(e);
-            });
-        }
-        
-        console.log('✨ 动态特效已加载 | 图片资源保持原样 | 双击头像彩蛋已启用 ✨');
-    })();
+    }
+
+    console.log('finish!');
+})();
 </script>
 </body>
 </html>
