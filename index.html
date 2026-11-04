@@ -402,6 +402,7 @@ body {
             <a href="https://bili481736023.github.io/blog" target="_blank">博客</a>
             <a href="https://bili481736023.github.io/aurora-start" target="_blank">极光起始页</a>
             <a href="https://github.com/Bili481736023?tab=repositories" target="_blank">我的其他项目</a>
+            <a href="#/friends">友情链接</a>
         </div>
     </div>
 </nav>
@@ -536,6 +537,20 @@ body {
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 1800);
         });
+        (function () {
+            function handleRoute() {
+                if (location.hash === '#/friends') {
+                    // 先清掉 hash，避免用户按“后退”回到 index.html#/friends 时又被弹回本页
+                    try {
+                        history.replaceState(null, '', location.pathname + location.search);
+                    } catch (e) {}
+                    location.replace('friends.html');
+                }
+            }
+            window.addEventListener('hashchange', handleRoute);
+            window.addEventListener('load', handleRoute);
+            handleRoute();
+        })();
     }
 
     console.log('finish!');
