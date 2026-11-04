@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>友情链接 · 爱玩机的学生</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='65' font-size='60' text-anchor='middle' dominant-baseline='middle'%3E🥳%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+    --bg: #f7f8fc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-sub: #64748b;
+    --text-mute: #94a3b8;
+    --primary: #4f46e5;
+    --primary-soft: #eef2ff;
+    --accent: #fb7299;
+    --border: #e8ecf3;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 20px rgba(15,23,42,0.06);
+    --shadow-lg: 0 20px 40px -12px rgba(15,23,42,0.12);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --nav-h: 64px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.6;
+    padding-top: var(--nav-h);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 导航栏（与原站一致） ===== */
+.navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
+
+.nav-inner {
+    max-width: 1080px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.nav-brand .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links a {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-sub);
+    text-decoration: none;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+}
+.nav-links a:hover {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+.nav-links a.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+/* ===== 主体 ===== */
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+}
+
+.section {
+    animation: fadeUp 0.6s ease both;
+}
+.section:first-child {
+    margin-top: 8px;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+.section-title::before {
+    content: '';
+    width: 4px;
+    height: 18px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+}
+
+/* ===== 友情链接卡片网格 ===== */
+.friends-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.friend-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.25s ease;
+}
+
+.friend-card:hover {
+    border-color: #c7d2fe;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* 图标容器 */
+.friend-ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--primary-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.friend-ico img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    display: none; /* 加载成功后才显示 */
+}
+
+/* 首字符回退 */
+.friend-ico .fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+}
+
+.friend-txt {
+    min-width: 0;
+    flex: 1;
+}
+.friend-txt strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.friend-txt span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-mute);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 小提示 */
+.friends-hint {
+    margin-top: 28px;
+    font-size: 12px;
+    color: var(--text-mute);
+    text-align: center;
+}
+
+/* ===== 页脚 ===== */
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--text-mute);
+    font-size: 13px;
+    line-height: 2;
+}
+.footer .time {
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* 响应式 */
+@media (max-width: 720px) {
+    .nav-inner { padding: 0 16px; }
+    .nav-brand { font-size: 15px; }
+    .nav-links a { padding: 8px 10px; font-size: 13px; }
+
+    .container { padding: 24px 18px 48px; }
+
+    .friends-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="/" class="nav-brand">
+            <span class="dot"></span> 爱玩机的学生
+        </a>
+        <div class="nav-links">
+            <a href="https://bili481736023.github.io/">主页</a>
+            <a href="https://bili481736023.github.io/blog" target="_blank">博客</a>
+            <a href="https://bili481736023.github.io/aurora-start" target="_blank">极光起始页</a>
+            <a href="https://github.com/Bili481736023?tab=repositories" target="_blank">我的其他项目</a>
+            <a href="friends.html" class="active">友情链接</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="section">
+        <div class="section-title">🤝 友情链接</div>
+
+        <div class="friends-grid">
+
+            <!-- ===== 示例卡片 ===== -->
+            <!-- data-domain：用于自动获取图标；data-fallback：获取失败时显示的首字符 -->
+            <a class="friend-card" href="https://bili481736023.github.io/">
+                <div class="friend-ico" data-domain="bili481736023.github.io" data-fallback="示">
+                    <img alt="示例" loading="lazy">
+                    <span class="fallback">示</span>
+                </div>
+                <div class="friend-txt">
+                    <strong>示例</strong>
+                    <span>bili481736023.github.io</span>
+                </div>
+            </a>
+            <!-- ===== 示例卡片结束 ===== -->
+
+            <!-- 以后添加友链，复制上面整段 <a class="friend-card"> 即可 -->
+
+        </div>
+
+        <p class="friends-hint">点击卡片访问对应网站</p>
+    </section>
+
+    <footer class="footer">
+        <div>© 2024-2026 爱玩机的学生 · 基于 GitHub Pages 搭建</div>
+        <div class="time" id="liveTime">⏱️ 加载中...</div>
+    </footer>
+
+</div>
+
+<script>
+(function () {
+
+    // ===== 动态时间（与原站一致） =====
+    function tick() {
+        const el = document.getElementById('liveTime');
+        if (!el) return;
+        const n = new Date();
+        const p = x => String(x).padStart(2, '0');
+        el.textContent = `🕒 ${n.getFullYear()}.${p(n.getMonth()+1)}.${p(n.getDate())} ${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}`;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ===== 图标自动获取 + 首字符回退 =====
+    // 逻辑：尝试加载 https://{domain}/favicon.ico
+    //       成功（尺寸正常）→ 显示图标
+    //       失败或返回空图 → 显示 data-fallback 指定的首字符
+    document.querySelectorAll('.friend-ico').forEach(function (box) {
+        const img = box.querySelector('img');
+        const fallback = box.querySelector('.fallback');
+        const domain = box.dataset.domain;
+        if (!domain || !img || !fallback) return;
+
+        // 加载期间先显示首字符，避免图标区空白
+        fallback.style.display = 'flex';
+        img.style.display = 'none';
+
+        img.addEventListener('load', function () {
+            // 某些服务会返回 1x1 占位图，视为没有图标
+            if (img.naturalWidth > 1 && img.naturalHeight > 1) {
+                img.style.display = 'block';
+                fallback.style.display = 'none';
+            } else {
+                img.style.display = 'none';
+                fallback.style.display = 'flex';
+            }
+        });
+
+        img.addEventListener('error', function () {
+            img.style.display = 'none';
+            fallback.style.display = 'flex';
+        });
+
+        // 如果想额外尝试其他图标服务，可在这里按顺序替换 src
+        img.src = 'https://' + domain + '/favicon.ico';
+    });
+
+    console.log('friends page ready!');
+})();
+</script>
+</body>
+</html>
