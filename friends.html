@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>友情链接 · 爱玩机的学生</title>
+<meta name="description" content="爱玩机的学生的友情链接页面，欢迎交换友链：提供你的网站名称、域名与简介即可。">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://bili481736023.github.io/friends.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="爱玩机的学生 · 个人主页">
+<meta property="og:title" content="友情链接 · 爱玩机的学生">
+<meta property="og:description" content="欢迎交换友链，一起把互联网连成一片～">
+<meta property="og:url" content="https://bili481736023.github.io/friends.html">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='65' font-size='60' text-anchor='middle' dominant-baseline='middle'%3E🥳%3C/text%3E%3C/svg%3E">
 <style>
 :root {
@@ -29,12 +38,22 @@
 html { scroll-behavior: smooth; }
 
 body {
-    background: var(--bg);
+    background:
+        radial-gradient(720px 320px at 8% 0%, rgba(79,70,229,0.08), transparent 70%),
+        radial-gradient(640px 320px at 92% 4%, rgba(251,114,153,0.09), transparent 70%),
+        var(--bg);
+    background-repeat: no-repeat;
     color: var(--text);
     font-family: -apple-system, "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
     line-height: 1.6;
     padding-top: var(--nav-h);
     -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 8px;
 }
 
 /* ===== 导航栏（与原站一致） ===== */
@@ -220,9 +239,48 @@ body {
     text-overflow: ellipsis;
 }
 
+/* ===== 申请友链说明面板 ===== */
+.apply-card {
+    margin-top: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    box-shadow: var(--shadow-sm);
+}
+.apply-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.apply-card p {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.9;
+}
+.apply-card ol {
+    margin: 10px 0 12px;
+    padding-left: 20px;
+    color: var(--text-sub);
+    font-size: 14px;
+    line-height: 1.9;
+}
+.apply-card ol strong { color: var(--text); }
+.apply-contact a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(79,70,229,0.4);
+    transition: border-color 0.18s ease;
+}
+.apply-contact a:hover { border-bottom-style: solid; }
+
 /* 小提示 */
 .friends-hint {
-    margin-top: 28px;
+    margin-top: 20px;
     font-size: 12px;
     color: var(--text-mute);
     text-align: center;
@@ -254,23 +312,35 @@ body {
     .friends-grid {
         grid-template-columns: 1fr;
     }
+
+    .apply-card { padding: 20px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
 }
 </style>
 </head>
 <body>
 
 <!-- 导航栏 -->
-<nav class="navbar">
+<nav class="navbar" aria-label="主导航">
     <div class="nav-inner">
-        <a href="/" class="nav-brand">
+        <a href="https://bili481736023.github.io/" class="nav-brand">
             <span class="dot"></span> 爱玩机的学生
         </a>
         <div class="nav-links">
             <a href="https://bili481736023.github.io/">主页</a>
-            <a href="https://bili481736023.github.io/blog" target="_blank">博客</a>
-            <a href="https://bili481736023.github.io/aurora-start" target="_blank">极光起始页</a>
-            <a href="https://github.com/Bili481736023?tab=repositories" target="_blank">我的其他项目</a>
-            <a href="friends.html" class="active">友情链接</a>
+            <a href="https://bili481736023.github.io/blog" target="_blank" rel="noopener">博客</a>
+            <a href="https://bili481736023.github.io/aurora-start/" target="_blank" rel="noopener">极光起始页</a>
+            <a href="https://bili481736023.github.io/woj" target="_blank" rel="noopener">WOJ</a>
+            <a href="https://bili481736023.github.io/#projects">我的项目</a>
+            <a href="friends.html" class="active" aria-current="page">友情链接</a>
         </div>
     </div>
 </nav>
@@ -282,27 +352,33 @@ body {
 
         <div class="friends-grid">
 
-            <!-- ===== 示例卡片 ===== -->
             <!-- data-domain：用于自动获取图标；data-fallback：获取失败时显示的首字符 -->
-            <a class="friend-card" href="https://bili481736023.github.io/">
-                <div class="friend-ico" data-domain="bili481736023.github.io" data-fallback="示">
-                    <img alt="示例" loading="lazy">
-                    <span class="fallback">示</span>
+            <a class="friend-card" href="https://bili481736023.github.io/" target="_blank" rel="noopener">
+                <div class="friend-ico" data-domain="bili481736023.github.io" data-fallback="爱">
+                    <img alt="" loading="lazy">
+                    <span class="fallback">爱</span>
                 </div>
                 <div class="friend-txt">
-                    <strong>示例</strong>
-                    <span>作者主页</span>
+                    <strong>爱玩机的学生</strong>
+                    <span>个人主页 · 本站</span>
                 </div>
             </a>
-            <!-- ===== 示例卡片结束 ===== -->
-            
+
             <!-- 以后添加友链，复制上面整段 <a class="friend-card"> 即可 -->
 
         </div>
-        <h2>若想将你的网站添加至此页面，你需要提供</h2>
-        <h3>1.你的域名</h3>
-        <h3>2.你的网站/个人简介</h3>
-        <h3>请将以上信息通过B站、小红书发送给作者，或使用Github首页中的邮件</h3>
+
+        <div class="apply-card">
+            <h2>🔗 想和本站交换友链？</h2>
+            <p>把下面这些信息发给我，审核通过后就会出现在上方列表里：</p>
+            <ol>
+                <li><strong>你的域名</strong> —— 网站地址或主页链接</li>
+                <li><strong>网站名称</strong> —— 你的站点叫什么</li>
+                <li><strong>网站简介</strong> —— 一句话介绍你的网站或个人</li>
+            </ol>
+            <p class="apply-contact">📮 通过 <a href="https://space.bilibili.com/481736023" target="_blank" rel="noopener">B站</a>、<a href="https://www.xiaohongshu.com/user/profile/6258defb0000000010006221" target="_blank" rel="noopener">小红书</a> 私信我，或发邮件至 <a href="mailto:bili481736023@outlook.com">bili481736023@outlook.com</a></p>
+        </div>
+
         <p class="friends-hint">点击卡片访问对应网站</p>
     </section>
 
@@ -357,7 +433,6 @@ body {
             fallback.style.display = 'flex';
         });
 
-        // 如果想额外尝试其他图标服务，可在这里按顺序替换 src
         img.src = 'https://' + domain + '/favicon.ico';
     });
 
